@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como ser O pai · links</title><meta name="description" content="Links e produtos indicados nos vídeos do Como ser O pai.">
+<style>
+@font-face{font-family:Cond;src:url(fontes/Anybody-900-ultra-condensed.ttf)}
+@font-face{font-family:Exp;src:url(fontes/Anybody-800-extra-expanded.ttf)}
+@font-face{font-family:Mono;src:url(fontes/FragmentMono-400.ttf)}
+:root{--ciano:#0F2A4D;--traco:#EFEBDD;--traco2:#9DB2CC;--acento:#FF5A1F}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ciano);color:var(--traco);font-family:Mono,ui-monospace,monospace;letter-spacing:-.02em;
+background-image:linear-gradient(rgba(239,235,221,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(239,235,221,.06) 1px,transparent 1px),linear-gradient(rgba(239,235,221,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(239,235,221,.12) 1px,transparent 1px);
+background-size:12px 12px,12px 12px,60px 60px,60px 60px}
+main{max-width:560px;margin:0 auto;padding:40px 20px 64px}
+header{text-align:center}
+.av{width:116px;height:116px;border-radius:50%;border:2px solid var(--traco);box-shadow:6px 6px 0 #071a33;object-fit:cover}
+h1{font-family:Exp;font-size:26px;letter-spacing:.02em;margin:18px 0 4px;text-transform:uppercase}
+h1 b{color:var(--acento)}
+.sub{color:var(--traco2);font-size:15px;margin:0 0 18px}
+.redes{display:flex;gap:10px;justify-content:center;margin-bottom:22px}
+.redes a{color:var(--traco);text-decoration:none;border:1.5px solid var(--traco);padding:8px 14px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;box-shadow:4px 4px 0 #071a33}
+.busca{width:100%;background:transparent;border:1.5px solid var(--traco2);color:var(--traco);font:inherit;font-size:16px;padding:12px 14px;margin:6px 0 8px}
+.busca::placeholder{color:var(--traco2)}
+.aviso{font-size:12px;color:var(--traco2);margin:0 0 26px}
+section{margin:30px 0}
+.rot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1.5px dashed var(--traco2);padding-bottom:6px;margin-bottom:12px}
+.rot h2{font-family:Cond;font-size:40px;line-height:.9;margin:0;letter-spacing:.01em;width:100%}
+.rot span{font-size:12px;color:var(--traco2);text-transform:uppercase;letter-spacing:.06em}
+.card{display:block;background:var(--traco);color:var(--ciano);text-decoration:none;padding:14px 16px;margin:10px 0;box-shadow:6px 6px 0 #071a33}
+.card b{font-family:Exp;font-size:15px;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.01em}
+.card i{font-style:normal;font-size:13px;display:block}
+.card .loja{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;color:#4a5f7d}
+.card.off{opacity:.55}
+.vazio{font-size:13px;color:var(--traco2)}
+.zap{display:block;text-align:center;background:var(--acento);color:#fff;text-decoration:none;font-family:Exp;font-size:15px;text-transform:uppercase;letter-spacing:.02em;padding:16px 14px;margin:0 0 18px;box-shadow:6px 6px 0 #071a33}
+.zap small{display:block;font-family:Mono;font-size:12px;text-transform:none;letter-spacing:0;margin-top:4px;opacity:.9}
+.vit{display:block;text-align:center;border:2px solid var(--traco);color:var(--traco);text-decoration:none;font-family:Exp;font-size:14px;text-transform:uppercase;letter-spacing:.02em;padding:13px 14px;margin:0 0 18px;box-shadow:6px 6px 0 #071a33}
+footer{text-align:center;font-size:11px;color:var(--traco2);margin-top:40px}
+</style></head><body><main>
+<header><img class="av" src="img/avatar.jpg" alt="Como ser O pai">
+<h1>Como ser <b>O</b> pai</h1><p class="sub">Dicas de paternidade com fonte (SBP e Ministério da Saúde).<br>O que a gente usa e indica nos vídeos.</p>
+<nav class="redes" id="redes"></nav></header>
+<a class="zap" id="zap" target="_blank" rel="noopener"></a>
+<a class="vit" id="vit" target="_blank" rel="noopener sponsored"></a>
+<input class="busca" id="q" placeholder="Buscar produto ou tema..." autocomplete="off">
+<p class="aviso" id="aviso"></p>
+<div id="lista"></div>
+<footer>Indicações gerais, não substituem a consulta com o pediatra.</footer>
+</main><script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('produtos.json').then(r=>r.json()).then(d=>{
+ document.getElementById('aviso').textContent=d.aviso;
+ if(d.whatsapp){const z=document.getElementById('zap');z.href=d.whatsapp.url;z.innerHTML=esc(d.whatsapp.texto)+'<small>as melhores ofertas de fralda, lenço e enxoval, todo dia</small>'}
+ if(d.vitrine){const v=document.getElementById('vit');v.href=d.vitrine.url;v.textContent=d.vitrine.texto+' ↗'}
+ document.getElementById('redes').innerHTML=d.redes.map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.nome}</a>`).join('');
+ const L=document.getElementById('lista'),q=document.getElementById('q');
+ function draw(){const t=q.value.trim().toLowerCase();L.innerHTML=d.temas.map(s=>{
+  const ps=s.produtos.filter(p=>!t||(s.tema+' '+s.episodio+' '+p.nome+' '+p.por_que).toLowerCase().includes(t));
+  if(t&&!ps.length)return '';
+  const cards=ps.length?ps.map(p=>p.url?`<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener sponsored"><b>${esc(p.nome)}</b><i>${esc(p.por_que)}</i>${p.loja?`<div class="loja">${esc(p.loja)} ↗</div>`:''}</a>`
+   :`<div class="card off"><b>${esc(p.nome)}</b><i>${esc(p.por_que)}</i><div class="loja">link em breve</div></div>`).join(''):'<p class="vazio">Em breve.</p>';
+  return `<section><div class="rot"><h2>${esc(s.tema)}</h2><span>ep. ${esc(s.episodio)}</span></div>${cards}</section>`}).join('')}
+ q.oninput=draw;draw()});
+</script></body></html>

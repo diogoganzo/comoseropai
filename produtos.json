@@ -1,0 +1,45 @@
+{
+  "aviso": "Alguns links são de afiliado: se você comprar por eles, o canal ganha uma pequena comissão, sem custo extra para você.",
+  "redes": [
+    {
+      "nome": "YouTube",
+      "url": "https://www.youtube.com/@comoseropai"
+    },
+    {
+      "nome": "Instagram",
+      "url": "https://www.instagram.com/comoseropai/"
+    }
+  ],
+  "temas": [
+    {
+      "tema": "SONO",
+      "episodio": "Tudo sobre o sono do bebê",
+      "produtos": [
+        {
+          "nome": "Berço com colchão firme e lençol de elástico",
+          "por_que": "Berço vazio e colchão firme: o básico do sono seguro (SBP).",
+          "url": "",
+          "loja": ""
+        }
+      ]
+    },
+    {
+      "tema": "CÓLICA E GRUNHIDOS",
+      "episodio": "O bebê virou um T-rex",
+      "produtos": []
+    },
+    {
+      "tema": "INTRODUÇÃO ALIMENTAR",
+      "episodio": "Amendoim é bomba?",
+      "produtos": []
+    }
+  ],
+  "whatsapp": {
+    "texto": "Entrar no grupo de promoções de bebê no WhatsApp",
+    "url": "https://chat.whatsapp.com/ILrm7U6weq2DcNgTpgqJbh"
+  },
+  "vitrine": {
+    "texto": "Ver nossa vitrine na Shopee",
+    "url": "https://collshp.com/comoseropai838?view=storefront"
+  }
+}
